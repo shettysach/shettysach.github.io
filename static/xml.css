@@ -31,7 +31,7 @@ atom|feed, sitemap|urlset {
     padding: 2rem max(1rem, 25%);
     background: var(--background);
     color: var(--text);
-    font: 1rem/1.5 "Work Sans", sans-serif;
+    font: 1rem/1.5 "Geist Sans", sans-serif;
     overflow-wrap: anywhere;
 }
 
