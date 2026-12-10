@@ -135,7 +135,6 @@ pub(crate) fn generate_sitemap(entries: Vec<Entry>, path: &Path) -> Result<()> {
     let static_pages = [
         ("index.html", "1.0", idate),
         ("articles.html", "0.9", ldate),
-        ("tags.html", "0.8", ldate),
     ];
     for (page, pri, lastmod) in static_pages {
         writer.write_event(Event::Start(BytesStart::new("url")))?;

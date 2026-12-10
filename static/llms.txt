@@ -14,7 +14,6 @@ The blog contains articles on various technical topics including:
 
 - Home: index.html
 - Articles: articles.html
-- Tags: tags.html
 - Sitemap: sitemap.xml
 - Atom feed: atom.xml
 
@@ -26,4 +25,4 @@ the `.html` extension with `.md` to access the source:
 - https://shettysach.github.io/index.html → https://shettysach.github.io/index.md
 - https://shettysach.github.io/linear_and_affine/index.html → https://shettysach.github.io/linear_and_affine/index.md
 
-Generated pages, such as the article and tag indexes, do not have Markdown sources.
+Generated pages, such as the articles page, do not have Markdown sources.

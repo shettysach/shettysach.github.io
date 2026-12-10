@@ -54,8 +54,6 @@ pub(crate) fn generate_site(
     let (articles, tracked_paths) = process_articles(input_dir, output_dir, cache)?;
     let (labels, entries, tags_map) = generate_article_pages(articles);
     generate_articles_index(&labels, &output_dir.join("articles.html"))?;
-
-    generate_tags_index(&tags_map, &output_dir.join("tags.html"))?;
     let tag_paths = generate_tag_pages(labels, tags_map, output_dir)?;
 
     generate_atom_feed(&entries, &output_dir.join("atom.xml"))?;
@@ -205,7 +203,7 @@ fn generate_article_pages(articles: Vec<ArticleBuild>) -> (Vec<String>, Vec<Entr
                     let mut first = true;
                     for tag in tags {
                         if !first {
-                            label.push_str(", ");
+                            label.push_str(" · ");
                         }
                         first = false;
                         let slug = slugify(&tag);
@@ -312,42 +310,9 @@ fn generate_articles_index(labels: &[String], path: &Path) -> Result<()> {
     writer.write_all(header_str.as_bytes())?;
     writer.write_all("<h1>Articles</h1><hr>".as_bytes())?;
 
-    writer.write_all(b"<ul>\n")?;
     for label in labels {
-        writer.write_all(b"<li>")?;
         writer.write_all(label.as_bytes())?;
-        writer.write_all(b"</li>\n")?;
     }
-    writer.write_all(b"</ul>\n")?;
-
-    writer.write_all(FOOTER.as_bytes())?;
-    writer.flush()?;
-
-    Ok(())
-}
-
-fn generate_tags_index(tags_map: &TagsMap, path: &Path) -> Result<()> {
-    let file = fs::File::create(path)?;
-    let mut writer = BufWriter::new(file);
-
-    let header_str = generate_header(
-        "Tags",
-        "Page for tags and tagged articles",
-        "blog, blogpost, tags",
-        "tags.html",
-    );
-    writer.write_all(header_str.as_bytes())?;
-    writer.write_all(b"<h1>Tags</h1><hr>")?;
-
-    writer.write_all(b"<ul>\n")?;
-    for tag in tags_map.keys() {
-        writer.write_all(br#"<li><a href=""#)?;
-        writer.write_all(slugify(tag).as_bytes())?;
-        writer.write_all(br#".html">"#)?;
-        writer.write_all(html_escape(tag).as_bytes())?;
-        writer.write_all(b"</a></li>\n")?;
-    }
-    writer.write_all(b"</ul>\n")?;
 
     writer.write_all(FOOTER.as_bytes())?;
     writer.flush()?;
@@ -384,16 +349,13 @@ fn generate_tag_pages(
 
             writer.write_all(header_str.as_bytes())?;
             writer.write_all(b"<h1>")?;
+            writer.write_all(b"Articles - ")?;
             writer.write_all(escaped.as_bytes())?;
             writer.write_all(b"</h1><hr>")?;
 
-            writer.write_all(b"<ul>\n")?;
             for idx in indices {
-                writer.write_all(b"<li>")?;
                 writer.write_all(labels[idx].as_bytes())?;
-                writer.write_all(b"</li>\n")?;
             }
-            writer.write_all(b"</ul>\n")?;
 
             writer.write_all(FOOTER.as_bytes())?;
             writer.flush()?;
