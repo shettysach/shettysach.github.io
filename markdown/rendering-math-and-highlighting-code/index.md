@@ -1,24 +1,23 @@
 ---
 title: Rendering math and highlighting code
-subtitle: How the blog renders math and highlights syntax, using static HTML and CSS
+subtitle: How the website renders math and highlights syntax, using static HTML and CSS
 date: 2025-06-05
 tags:
     - SSG
-    - Blog
     - Rust
     - LaTeX
 ---
 
 # Rendering math and highlighting code
 
-This article explains how the blog renders math and highlights syntax, using static HTML and CSS.
+This article explains how the website renders math and highlights syntax, using static HTML and CSS.
 The relevant code for this section can be found [here](https://github.com/shettysach/shettysach.github.io/blob/main/src/syntex.rs).
 
 ---
 
 ## Pull parser
 
-The blog uses `pulldown_cmark::Parser` from the [`pulldown-cmark`](https://crates.io/crates/pulldown-cmark) crate, which is a pull parser for [CommonMark](https://commonmark.org/).
+The site uses `pulldown_cmark::Parser` from the [`pulldown-cmark`](https://crates.io/crates/pulldown-cmark) crate, which is a pull parser for [CommonMark](https://commonmark.org/).
 A pull parser is a streaming parser where the caller repeatedly invokes `next()` to pull the next event from the input, 
 rather than building a complete AST upfront. 
 This design works well with Rust's lazy iterators and is efficient for large files.
@@ -65,7 +64,7 @@ LaTeX representation of the above equation:
 \sum_{i=1}^{n} i^3 = \left( \frac{n(n+1)}{2} \right) ^2
 ```
 
-However, web browsers and standard HTML cannot directly interpret LaTeX syntax. Therefore, the blog converts LaTeX into MathML Core.
+However, web browsers and standard HTML cannot directly interpret LaTeX syntax. Therefore, the site converts LaTeX into MathML Core.
 
 ### MathML
 
@@ -153,7 +152,7 @@ fn sum_of_cubes_rhs(n: usize) -> usize {
 
 ### Lumis and Tree-sitter
 
-For syntax highlighting, the blog uses the [`lumis`](https://crates.io/crates/lumis)[^3] crate,
+For syntax highlighting, the site uses the [`lumis`](https://crates.io/crates/lumis)[^3] crate,
 which uses [`tree-sitter`](https://github.com/tree-sitter/tree-sitter) under the hood.
 Tree-sitter powers the highlighting in editors such as
 [Neovim](https://neovim.io/doc/user/treesitter.html) and [Zed](https://zed.dev/blog/syntax-aware-editing).

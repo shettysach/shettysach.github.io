@@ -1,10 +1,10 @@
 # Sachith Shetty
 
-> This is a personal blog where I write about programming, technology, and other topics I'm interested in.
+> This is a personal website where I write about programming, technology, and other topics I'm interested in.
 
 ## Content
 
-The blog contains articles on various technical topics including:
+The site contains articles on various technical topics including:
 
 - Project showcases
 - Technical demos
@@ -12,17 +12,17 @@ The blog contains articles on various technical topics including:
 
 ## Navigation
 
-- Home: index.html
+- About: index.html
 - Articles: articles.html
-- Sitemap: sitemap.xml
 - Atom feed: atom.xml
+- Sitemap: sitemap.xml
 
 ## Markdown
 
 Markdown source files are available alongside their rendered HTML pages. Replace
 the `.html` extension with `.md` to access the source:
 
-- https://shettysach.github.io/index.html → https://shettysach.github.io/index.md
-- https://shettysach.github.io/linear_and_affine/index.html → https://shettysach.github.io/linear_and_affine/index.md
+- https://shettysach.github.io/index.html -> https://shettysach.github.io/index.md
+- https://shettysach.github.io/linear_and_affine/index.html -> https://shettysach.github.io/linear_and_affine/index.md
 
 Generated pages, such as the articles page, do not have Markdown sources.

@@ -1,6 +1,6 @@
 ---
-title: Home
-subtitle: Welcome to my blog
+title: About
+subtitle: Welcome to my website
 ---
 
 # Welcome
